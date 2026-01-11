@@ -5,6 +5,7 @@
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 CREATE EXTENSION IF NOT EXISTS "vector";
 
+
 -- ============================================================================
 -- COORDINATION TABLES (from 06-concurrency-coordination.md)
 -- ============================================================================
@@ -142,7 +143,7 @@ CREATE INDEX idx_agent_logs_level ON agent_logs(level) WHERE level IN ('warn', '
 -- ============================================================================
 -- CHECKPOINTS (crash recovery from Round 3)
 -- ============================================================================
-
+CREATE DATABASE IF NOT EXISTS name;
 CREATE TABLE checkpoints (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     agent_id TEXT NOT NULL,
